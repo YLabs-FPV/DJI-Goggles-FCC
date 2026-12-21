@@ -8,7 +8,7 @@
   import Apply from "./lib/steps/Apply.svelte";
   import Finish from "./lib/steps/Finish.svelte";
   import { wizard } from "./lib/wizard.svelte";
-  import { GITHUB_URL } from "./consts";
+  import { AUTHOR_NAME, AUTHOR_URL, GITHUB_URL } from "./consts";
   import { i18n, t } from "./i18n/i18n.svelte";
 
   const views = { prepare: Prepare, connect: Connect, manual: Manual, apply: Apply, finish: Finish };
@@ -30,7 +30,15 @@
             <path d="M13.5 2 5 13.5h5.5L9.5 22 19 9.5h-5.8z" />
           </svg>
         </span>
-        <span class="text-lg font-bold tracking-tight text-fg">{t("app.name")}</span>
+        <div class="flex flex-col">
+          <span class="text-lg font-bold leading-tight tracking-tight text-fg">{t("app.name")}</span>
+          <span class="text-xs leading-tight text-muted">
+            {t("app.by")}
+            <a href={AUTHOR_URL} class="font-medium text-primary hover:underline" target="_blank" rel="noreferrer"
+              >{AUTHOR_NAME}</a
+            >
+          </span>
+        </div>
       </div>
       <div class="flex items-center gap-2 sm:gap-3">
         <a href={GITHUB_URL} class="header-btn" target="_blank" rel="noreferrer" aria-label={t("app.github")}>

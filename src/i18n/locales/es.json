@@ -5,6 +5,7 @@
   },
   "app": {
     "name": "FCC Unlock",
+    "by": "por",
     "github": "GitHub",
     "disclaimer": "Úsalo bajo tu propia responsabilidad. Operar fuera de la normativa de tu región puede ser ilegal; eres responsable de cumplir las leyes locales. No está afiliado ni respaldado por DJI."
   },
