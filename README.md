@@ -15,6 +15,10 @@ pnpm check    # type-check
 pnpm build    # production build into dist/
 ```
 
+## Translations
+
+All text lives in `src/i18n/locales/*.json`, with `en.json` as the source of truth. To add a language, copy `en.json`, translate it, then register it in `src/i18n/i18n.svelte.ts` (the import, the `languages` list and the `ui` map). Every locale is type-checked against `en.json`, so a missing key fails `pnpm check`. The language is detected from the browser and remembered once chosen.
+
 The tool uses the File System Access API, so it requires a Chromium-based desktop browser.
 
 Deployment to GitHub Pages is handled by `.github/workflows/deploy.yml` (set Pages source to "GitHub Actions").
