@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "title": "FCC Unlock for DJI",
+    "description": "Enable FCC mode on compatible DJI FPV goggles and air units from a microSD card, right in your browser."
+  },
+  "app": {
+    "name": "FCC Unlock",
+    "by": "by",
+    "github": "GitHub",
+    "disclaimer": "Use at your own risk. Operating outside your region's regulations may be illegal; you are responsible for complying with local laws. Not affiliated with or endorsed by DJI."
+  },
+  "themeToggle": {
+    "label": "Theme",
+    "auto": "Auto",
+    "light": "Light",
+    "dark": "Dark"
+  },
+  "language": {
+    "label": "Language"
+  },
+  "errors": {
+    "permission": "Permission to edit the card was denied. Select the card again and allow access when your browser asks.",
+    "blocked": "Your browser doesn't allow access to that location. Select the card's drive itself, not a system folder.",
+    "readOnly": "The card can't be written to. Check that the write-protect switch on its adapter is off and that the card isn't read-only.",
+    "disconnected": "The card is no longer available. Make sure it's still connected, then select it again.",
+    "full": "The card has no free space left to write the file.",
+    "verify": "The change couldn't be confirmed on the card. Try again, and check that the card isn't write-protected.",
+    "unknown": "Something went wrong while accessing the card. Select the card again and retry."
+  },
+  "hero": {
+    "title": "Extend your FPV range with FCC mode",
+    "body": "Enable FCC transmit power on compatible DJI systems by writing one marker file to a microSD card. Everything runs locally in your browser."
+  },
+  "nav": {
+    "back": "Back",
+    "continue": "Continue",
+    "stepOf": "Step {current} of {total}",
+    "progress": "Progress"
+  },
+  "steps": {
+    "prepare": { "label": "Prepare" },
+    "connect": { "label": "Connect" },
+    "apply": { "label": "Apply" },
+    "manual": { "label": "Download" },
+    "finish": { "label": "Finish" }
+  },
+  "prepare": {
+    "title": "Prepare your SD card",
+    "description": "Format the card in your goggles first, so it has the structure they expect.",
+    "instructions": [
+      "Insert a microSD card into your goggles.",
+      "Open the settings menu and format the card.",
+      "Take the card out and plug it into this computer with a card reader."
+    ],
+    "compatibleHeading": "Compatible hardware",
+    "devices": ["Goggles 2", "Goggles Integra", "Goggles 3", "Goggles N3"],
+    "unsupportedTitle": "Browser not supported",
+    "unsupportedBody": "This tool needs the File System Access API to edit files on your SD card. Open this page in Chrome, Edge, or Opera on a desktop computer, or continue and add the file by hand.",
+    "manualContinue": "Continue with manual download"
+  },
+  "connect": {
+    "title": "Select your SD card",
+    "description": "Select the root of the card (the drive itself), not a folder inside it. Your browser will ask for permission to edit its files. Nothing leaves your computer.",
+    "select": "Select SD card",
+    "change": "Choose a different card",
+    "selected": "Card selected",
+    "unnamed": "Unnamed card",
+    "manualLink": "Download the file and copy it yourself instead",
+    "warningTitle": "This doesn't look like a goggles-formatted card",
+    "warningBody": "Some files the goggles normally create when formatting are missing. Check that you selected the card's root and formatted it in your goggles. You can still continue.",
+    "missing": {
+      "dcim": "DCIM folder",
+      "misc": "MISC folder",
+      "database": "MISC/dji_finfo.db"
+    }
+  },
+  "manual": {
+    "title": "Add the marker file by hand",
+    "description": "Download the marker file, then copy it to the card yourself.",
+    "instructions": [
+      "Download the marker file.",
+      "Copy it to the root of the SD card (the top level of the drive, not inside a folder)."
+    ],
+    "download": "Download marker file",
+    "note": "The file is empty and has no extension. That's expected.",
+    "disableHint": "To turn FCC mode off later, delete this file from the card and reset your goggles to factory defaults.",
+    "done": "I've copied it"
+  },
+  "apply": {
+    "title": "Apply the change",
+    "description": "A single marker file is written to, or removed from, the card.",
+    "enabledState": "FCC mode is enabled on this card",
+    "disabledState": "FCC mode is not enabled on this card",
+    "enable": "Enable FCC mode",
+    "keep": "Keep FCC mode on",
+    "disableNote": "Disabling removes the marker file, but it does not turn FCC mode off in the goggles. You will also need to reset them to factory defaults.",
+    "disable": "Disable FCC mode",
+    "working": "Working…"
+  },
+  "finish": {
+    "enabledTitle": "FCC mode enabled",
+    "disabledTitle": "FCC mode disabled",
+    "manualTitle": "Card ready",
+    "description": "Eject the card safely from your computer, then insert it back into your goggles.",
+    "disabledDescription": "Eject the card safely from your computer. FCC mode stays on in your goggles until you reset them.",
+    "resetTitle": "Reset your goggles to disable FCC mode",
+    "resetBody": "The marker file has been removed from the card, but the goggles keep FCC mode on once they have seen it. To turn it off, reset the goggles to factory defaults from their settings menu.",
+    "startOver": "Start over"
+  }
+}

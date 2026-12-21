@@ -1,0 +1,110 @@
+{
+  "meta": {
+    "title": "FCC Unlock para DJI",
+    "description": "Activa el modo FCC en gafas y unidades aéreas DJI FPV compatibles desde una tarjeta microSD, directamente en tu navegador."
+  },
+  "app": {
+    "name": "FCC Unlock",
+    "by": "por",
+    "github": "GitHub",
+    "disclaimer": "Úsalo bajo tu propia responsabilidad. Operar fuera de la normativa de tu región puede ser ilegal; eres responsable de cumplir las leyes locales. No está afiliado ni respaldado por DJI."
+  },
+  "themeToggle": {
+    "label": "Tema",
+    "auto": "Automático",
+    "light": "Claro",
+    "dark": "Oscuro"
+  },
+  "language": {
+    "label": "Idioma"
+  },
+  "errors": {
+    "permission": "Se denegó el permiso para editar la tarjeta. Vuelve a seleccionarla y permite el acceso cuando el navegador lo pida.",
+    "blocked": "Tu navegador no permite acceder a esa ubicación. Selecciona la propia unidad de la tarjeta, no una carpeta del sistema.",
+    "readOnly": "No se puede escribir en la tarjeta. Comprueba que el interruptor de protección contra escritura de su adaptador esté desactivado y que la tarjeta no sea de solo lectura.",
+    "disconnected": "La tarjeta ya no está disponible. Comprueba que sigue conectada y selecciónala de nuevo.",
+    "full": "La tarjeta no tiene espacio libre para escribir el archivo.",
+    "verify": "No se pudo confirmar el cambio en la tarjeta. Inténtalo de nuevo y comprueba que la tarjeta no esté protegida contra escritura.",
+    "unknown": "Algo salió mal al acceder a la tarjeta. Vuelve a seleccionarla e inténtalo de nuevo."
+  },
+  "hero": {
+    "title": "Amplía el alcance de tu FPV con el modo FCC",
+    "body": "Activa la potencia de transmisión FCC en sistemas DJI compatibles escribiendo un único archivo marcador en una tarjeta microSD. Todo se ejecuta localmente en tu navegador."
+  },
+  "nav": {
+    "back": "Atrás",
+    "continue": "Continuar",
+    "stepOf": "Paso {current} de {total}",
+    "progress": "Progreso"
+  },
+  "steps": {
+    "prepare": { "label": "Preparar" },
+    "connect": { "label": "Conectar" },
+    "apply": { "label": "Aplicar" },
+    "manual": { "label": "Descargar" },
+    "finish": { "label": "Finalizar" }
+  },
+  "prepare": {
+    "title": "Prepara tu tarjeta SD",
+    "description": "Formatea primero la tarjeta en tus gafas para que tenga la estructura que esperan.",
+    "instructions": [
+      "Inserta una tarjeta microSD en tus gafas.",
+      "Abre el menú de ajustes y formatea la tarjeta.",
+      "Saca la tarjeta y conéctala a este ordenador con un lector de tarjetas."
+    ],
+    "compatibleHeading": "Hardware compatible",
+    "devices": ["Goggles 2", "Goggles Integra", "Goggles 3", "Goggles N3"],
+    "unsupportedTitle": "Navegador no compatible",
+    "unsupportedBody": "Esta herramienta necesita la API File System Access para editar archivos en tu tarjeta SD. Abre esta página en Chrome, Edge u Opera en un ordenador de escritorio, o continúa y añade el archivo manualmente.",
+    "manualContinue": "Continuar con la descarga manual"
+  },
+  "connect": {
+    "title": "Selecciona tu tarjeta SD",
+    "description": "Selecciona la raíz de la tarjeta (la propia unidad), no una carpeta dentro de ella. Tu navegador pedirá permiso para editar sus archivos. Nada sale de tu ordenador.",
+    "select": "Seleccionar tarjeta SD",
+    "change": "Elegir otra tarjeta",
+    "selected": "Tarjeta seleccionada",
+    "unnamed": "Tarjeta sin nombre",
+    "manualLink": "Descarga el archivo y cópialo tú mismo",
+    "warningTitle": "Esto no parece una tarjeta formateada por las gafas",
+    "warningBody": "Faltan algunos archivos que las gafas suelen crear al formatear. Comprueba que has seleccionado la raíz de la tarjeta y que la has formateado en tus gafas. Aun así, puedes continuar.",
+    "missing": {
+      "dcim": "Carpeta DCIM",
+      "misc": "Carpeta MISC",
+      "database": "MISC/dji_finfo.db"
+    }
+  },
+  "manual": {
+    "title": "Añade el archivo marcador manualmente",
+    "description": "Descarga el archivo marcador y cópialo tú mismo en la tarjeta.",
+    "instructions": [
+      "Descarga el archivo marcador.",
+      "Cópialo en la raíz de la tarjeta SD (el nivel superior de la unidad, no dentro de una carpeta)."
+    ],
+    "download": "Descargar archivo marcador",
+    "note": "El archivo está vacío y no tiene extensión. Es lo esperado.",
+    "disableHint": "Para desactivar el modo FCC más adelante, elimina este archivo de la tarjeta y restablece tus gafas a los valores de fábrica.",
+    "done": "Ya lo he copiado"
+  },
+  "apply": {
+    "title": "Aplica el cambio",
+    "description": "Se escribe o se elimina un único archivo marcador en la tarjeta.",
+    "enabledState": "El modo FCC está activado en esta tarjeta",
+    "disabledState": "El modo FCC no está activado en esta tarjeta",
+    "enable": "Activar modo FCC",
+    "keep": "Mantener el modo FCC activado",
+    "disableNote": "Desactivarlo elimina el archivo marcador, pero no desactiva el modo FCC en las gafas. También tendrás que restablecerlas a los valores de fábrica.",
+    "disable": "Desactivar modo FCC",
+    "working": "Procesando…"
+  },
+  "finish": {
+    "enabledTitle": "Modo FCC activado",
+    "disabledTitle": "Modo FCC desactivado",
+    "manualTitle": "Tarjeta lista",
+    "description": "Expulsa la tarjeta de forma segura del ordenador y vuelve a insertarla en tus gafas.",
+    "disabledDescription": "Expulsa la tarjeta de forma segura del ordenador. El modo FCC seguirá activo en tus gafas hasta que las restablezcas.",
+    "resetTitle": "Restablece tus gafas para desactivar el modo FCC",
+    "resetBody": "El archivo marcador se ha eliminado de la tarjeta, pero las gafas mantienen el modo FCC activado una vez que lo han detectado. Para desactivarlo, restablece las gafas a los valores de fábrica desde su menú de ajustes.",
+    "startOver": "Empezar de nuevo"
+  }
+}
