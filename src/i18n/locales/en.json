@@ -17,6 +17,15 @@
   "language": {
     "label": "Language"
   },
+  "errors": {
+    "permission": "Permission to edit the card was denied. Select the card again and allow access when your browser asks.",
+    "blocked": "Your browser doesn't allow access to that location. Select the card's drive itself, not a system folder.",
+    "readOnly": "The card can't be written to. Check that the write-protect switch on its adapter is off and that the card isn't read-only.",
+    "disconnected": "The card is no longer available. Make sure it's still connected, then select it again.",
+    "full": "The card has no free space left to write the file.",
+    "verify": "The change couldn't be confirmed on the card. Try again, and check that the card isn't write-protected.",
+    "unknown": "Something went wrong while accessing the card. Select the card again and retry."
+  },
   "hero": {
     "title": "Extend your FPV range with FCC mode",
     "body": "Enable FCC transmit power on compatible DJI systems by writing one marker file to a microSD card. Everything runs locally in your browser."

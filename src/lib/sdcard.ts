@@ -7,6 +7,31 @@ const picker = (window as unknown as { showDirectoryPicker?: DirectoryPicker }).
 
 export const isSupported = typeof picker === "function";
 
+export type CardErrorKey = "permission" | "blocked" | "readOnly" | "disconnected" | "full" | "verify" | "unknown";
+
+/** Thrown when a write or removal succeeded but the marker file isn't in the expected state afterwards. */
+export class VerificationError extends Error {
+  override name = "VerificationError";
+}
+
+/** Maps a failure from the File System Access API to a translatable message key, keeping the raw detail. */
+export function classifyError(error: unknown): { key: CardErrorKey; detail: string } {
+  const name = error instanceof Error ? error.name : "Error";
+  const message = error instanceof Error ? error.message : String(error);
+  const detail = message ? `${name}: ${message}` : name;
+
+  const keys: Record<string, CardErrorKey> = {
+    NotAllowedError: "permission",
+    SecurityError: "blocked",
+    NoModificationAllowedError: "readOnly",
+    NotFoundError: "disconnected",
+    InvalidStateError: "disconnected",
+    QuotaExceededError: "full",
+    VerificationError: "verify",
+  };
+  return { key: keys[name] ?? "unknown", detail };
+}
+
 export async function pickCard(): Promise<FileSystemDirectoryHandle | null> {
   try {
     return await picker!.call(window, { mode: "readwrite" });

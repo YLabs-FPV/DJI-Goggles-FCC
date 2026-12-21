@@ -17,6 +17,15 @@
   "language": {
     "label": "Idioma"
   },
+  "errors": {
+    "permission": "Se denegó el permiso para editar la tarjeta. Vuelve a seleccionarla y permite el acceso cuando el navegador lo pida.",
+    "blocked": "Tu navegador no permite acceder a esa ubicación. Selecciona la propia unidad de la tarjeta, no una carpeta del sistema.",
+    "readOnly": "No se puede escribir en la tarjeta. Comprueba que el interruptor de protección contra escritura de su adaptador esté desactivado y que la tarjeta no sea de solo lectura.",
+    "disconnected": "La tarjeta ya no está disponible. Comprueba que sigue conectada y selecciónala de nuevo.",
+    "full": "La tarjeta no tiene espacio libre para escribir el archivo.",
+    "verify": "No se pudo confirmar el cambio en la tarjeta. Inténtalo de nuevo y comprueba que la tarjeta no esté protegida contra escritura.",
+    "unknown": "Algo salió mal al acceder a la tarjeta. Vuelve a seleccionarla e inténtalo de nuevo."
+  },
   "hero": {
     "title": "Amplía el alcance de tu FPV con el modo FCC",
     "body": "Activa la potencia de transmisión FCC en sistemas DJI compatibles escribiendo un único archivo marcador en una tarjeta microSD. Todo se ejecuta localmente en tu navegador."

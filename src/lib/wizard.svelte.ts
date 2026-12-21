@@ -1,4 +1,15 @@
-import { isSupported, pickCard, inspectCard, isUnlocked, unlock, lock, type CardCheck } from "./sdcard";
+import {
+  isSupported,
+  pickCard,
+  inspectCard,
+  isUnlocked,
+  unlock,
+  lock,
+  classifyError,
+  VerificationError,
+  type CardCheck,
+  type CardErrorKey,
+} from "./sdcard";
 
 export const STEP_IDS = ["prepare", "connect", "apply", "finish"] as const;
 export type StepId = (typeof STEP_IDS)[number];
@@ -10,7 +21,8 @@ class Wizard {
   /** What the structure check found missing on the selected card. Advisory, never blocks. */
   missing = $state<CardCheck[]>([]);
   busy = $state(false);
-  error = $state<string | null>(null);
+  /** Translatable key for the friendly message, plus the browser's raw error for troubleshooting. */
+  error = $state<{ key: CardErrorKey; detail: string } | null>(null);
 
   get step(): StepId {
     return STEP_IDS[this.index];
@@ -58,9 +70,12 @@ class Wizard {
   apply() {
     return this.run(async () => {
       if (!this.card) return;
-      if (this.unlocked) await lock(this.card);
-      else await unlock(this.card);
-      this.unlocked = await isUnlocked(this.card);
+      const target = !this.unlocked;
+      if (target) await unlock(this.card);
+      else await lock(this.card);
+      // Re-read the card rather than trusting the write, so a silent failure never reads as success.
+      if ((await isUnlocked(this.card)) !== target) throw new VerificationError();
+      this.unlocked = target;
       this.go(this.index + 1);
     });
   }
@@ -76,7 +91,7 @@ class Wizard {
     try {
       await action();
     } catch (e) {
-      this.error = e instanceof Error ? e.message : String(e);
+      this.error = classifyError(e);
     } finally {
       this.busy = false;
     }

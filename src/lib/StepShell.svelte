@@ -32,7 +32,10 @@
     {@render children?.()}
 
     {#if wizard.error}
-      <p role="alert" class="mt-5 rounded-lg bg-danger/10 px-4 py-3 text-sm text-danger">{wizard.error}</p>
+      <div role="alert" class="mt-5 rounded-lg bg-danger/10 px-4 py-3 text-sm text-danger">
+        <p>{t(`errors.${wizard.error.key}`)}</p>
+        <p class="mt-1.5 break-words font-mono text-xs text-danger/70">{wizard.error.detail}</p>
+      </div>
     {/if}
   </div>
 
