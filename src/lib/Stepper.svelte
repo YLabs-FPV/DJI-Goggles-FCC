@@ -1,0 +1,47 @@
+<script lang="ts">
+  import { wizard, STEP_IDS } from "./wizard.svelte";
+  import { messages as m } from "./messages";
+</script>
+
+<nav aria-label={m.nav.progress}>
+  <p class="mb-3 text-xs font-medium uppercase tracking-wider text-zinc-500 sm:hidden">
+    {m.nav.stepOf(wizard.index + 1, STEP_IDS.length)} · {m.steps[wizard.step].label}
+  </p>
+  <ol class="flex items-center gap-2">
+    {#each STEP_IDS as id, i}
+      {@const done = i < wizard.index}
+      {@const current = i === wizard.index}
+      <li
+        class="flex items-center gap-2 {i < STEP_IDS.length - 1 ? 'flex-1' : ''}"
+        aria-current={current ? "step" : undefined}
+      >
+        <span
+          class="grid size-7 shrink-0 place-items-center rounded-full text-xs font-semibold ring-1 transition-colors
+            {current
+            ? 'bg-accent text-zinc-950 ring-accent'
+            : done
+              ? 'bg-accent/10 text-accent ring-accent/40'
+              : 'text-zinc-500 ring-line'}"
+        >
+          {#if done}
+            <svg viewBox="0 0 20 20" class="size-3.5" fill="currentColor" aria-hidden="true">
+              <path
+                fill-rule="evenodd"
+                d="M16.7 5.3a1 1 0 0 1 0 1.4l-7.5 7.5a1 1 0 0 1-1.4 0L3.3 9.7a1 1 0 1 1 1.4-1.4l3.8 3.8 6.8-6.8a1 1 0 0 1 1.4 0Z"
+                clip-rule="evenodd"
+              />
+            </svg>
+          {:else}
+            {i + 1}
+          {/if}
+        </span>
+        <span class="hidden text-sm sm:inline {current ? 'font-medium text-white' : 'text-zinc-500'}">
+          {m.steps[id].label}
+        </span>
+        {#if i < STEP_IDS.length - 1}
+          <span class="h-px flex-1 {done ? 'bg-accent/40' : 'bg-line'}"></span>
+        {/if}
+      </li>
+    {/each}
+  </ol>
+</nav>
