@@ -21,4 +21,4 @@ All text lives in `src/i18n/locales/*.json`, with `en.json` as the source of tru
 
 The tool uses the File System Access API, so it requires a Chromium-based desktop browser.
 
-Deployment to GitHub Pages is handled by `.github/workflows/deploy.yml` (set Pages source to "GitHub Actions").
+The site is deployed to Cloudflare Workers on every push to `main`. GitHub Actions (`.github/workflows/ci.yml`) only type-checks and builds.
