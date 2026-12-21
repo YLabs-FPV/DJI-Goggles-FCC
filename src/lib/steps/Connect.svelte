@@ -37,13 +37,15 @@
     </button>
   {/if}
 
-  <button
-    class="mt-5 cursor-pointer text-sm text-primary hover:underline"
-    onclick={() => wizard.startManual()}
-    disabled={wizard.busy}
-  >
-    {t("connect.manualLink")}
-  </button>
+  <div class="mt-4">
+    <button
+      class="cursor-pointer text-xs text-muted underline underline-offset-2 transition-colors hover:text-fg disabled:cursor-not-allowed disabled:opacity-50"
+      onclick={() => wizard.startManual()}
+      disabled={wizard.busy}
+    >
+      {t("connect.manualLink")}
+    </button>
+  </div>
 
   {#snippet actions()}
     <button class="btn btn-primary" onclick={() => wizard.next()} disabled={!wizard.canContinue || wizard.busy}>
