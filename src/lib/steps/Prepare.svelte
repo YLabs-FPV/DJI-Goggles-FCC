@@ -30,8 +30,10 @@
   </ul>
 
   {#snippet actions()}
-    <button class="btn btn-primary" onclick={() => wizard.next()} disabled={!wizard.canContinue}>
-      {t("nav.continue")}
-    </button>
+    {#if isSupported}
+      <button class="btn btn-primary" onclick={() => wizard.next()}>{t("nav.continue")}</button>
+    {:else}
+      <button class="btn btn-primary" onclick={() => wizard.startManual()}>{t("prepare.manualContinue")}</button>
+    {/if}
   {/snippet}
 </StepShell>

@@ -1,5 +1,5 @@
 /** Marker file the goggles look for on the SD card to enable FCC mode. */
-const MARKER_FILE = "ham_cfg_support";
+export const MARKER_FILE = "ham_cfg_support";
 
 type DirectoryPicker = (options?: { mode?: "read" | "readwrite" }) => Promise<FileSystemDirectoryHandle>;
 
@@ -98,4 +98,17 @@ export async function unlock(dir: FileSystemDirectoryHandle): Promise<void> {
 
 export async function lock(dir: FileSystemDirectoryHandle): Promise<void> {
   await dir.removeEntry(MARKER_FILE);
+}
+
+/** Saves the empty marker file for browsers that can't edit the card directly. */
+export function downloadMarker(): void {
+  // A generic binary type stops browsers from guessing a text extension for the extensionless name.
+  const url = URL.createObjectURL(new Blob([], { type: "application/octet-stream" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = MARKER_FILE;
+  document.body.append(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }

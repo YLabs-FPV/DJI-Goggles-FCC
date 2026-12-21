@@ -1,18 +1,18 @@
 <script lang="ts">
-  import { wizard, STEP_IDS } from "./wizard.svelte";
+  import { wizard } from "./wizard.svelte";
   import { t } from "../i18n/i18n.svelte";
 </script>
 
 <nav aria-label={t("nav.progress")}>
   <p class="mb-3 text-xs font-medium uppercase tracking-wider text-muted sm:hidden">
-    {t("nav.stepOf", { current: wizard.index + 1, total: STEP_IDS.length })} · {t(`steps.${wizard.step}.label`)}
+    {t("nav.stepOf", { current: wizard.index + 1, total: wizard.steps.length })} · {t(`steps.${wizard.step}.label`)}
   </p>
   <ol class="flex items-center gap-2">
-    {#each STEP_IDS as id, i}
+    {#each wizard.steps as id, i}
       {@const done = i < wizard.index}
       {@const current = i === wizard.index}
       <li
-        class="flex items-center gap-2 {i < STEP_IDS.length - 1 ? 'flex-1' : ''}"
+        class="flex items-center gap-2 {i < wizard.steps.length - 1 ? 'flex-1' : ''}"
         aria-current={current ? "step" : undefined}
       >
         <span
@@ -38,7 +38,7 @@
         <span class="hidden text-sm sm:inline {current ? 'font-medium text-fg' : 'text-muted'}">
           {t(`steps.${id}.label`)}
         </span>
-        {#if i < STEP_IDS.length - 1}
+        {#if i < wizard.steps.length - 1}
           <span class="h-px flex-1 {done ? 'bg-primary/40' : 'bg-line'}"></span>
         {/if}
       </li>

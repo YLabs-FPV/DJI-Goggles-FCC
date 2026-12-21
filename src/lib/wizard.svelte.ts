@@ -11,11 +11,18 @@ import {
   type CardErrorKey,
 } from "./sdcard";
 
-export const STEP_IDS = ["prepare", "connect", "apply", "finish"] as const;
-export type StepId = (typeof STEP_IDS)[number];
+/** Automatic mode edits the card directly; manual mode hands the user the marker file to copy. */
+export const STEPS = {
+  auto: ["prepare", "connect", "apply", "finish"],
+  manual: ["prepare", "manual", "finish"],
+} as const;
+
+export type Mode = keyof typeof STEPS;
+export type StepId = (typeof STEPS)[Mode][number];
 
 class Wizard {
   index = $state(0);
+  mode = $state<Mode>("auto");
   card = $state.raw<FileSystemDirectoryHandle | null>(null);
   unlocked = $state(false);
   /** What the structure check found missing on the selected card. Advisory, never blocks. */
@@ -24,8 +31,12 @@ class Wizard {
   /** Translatable key for the friendly message, plus the browser's raw error for troubleshooting. */
   error = $state<{ key: CardErrorKey; detail: string } | null>(null);
 
+  get steps(): readonly StepId[] {
+    return STEPS[this.mode];
+  }
+
   get step(): StepId {
-    return STEP_IDS[this.index];
+    return this.steps[this.index];
   }
 
   get canContinue(): boolean {
@@ -39,14 +50,34 @@ class Wizard {
   }
 
   back() {
-    if (this.index > 0) this.go(this.index - 1);
+    if (this.index === 0) return;
+    if (this.step === "manual") {
+      // Return to wherever the manual path was entered from.
+      this.mode = "auto";
+      this.go(isSupported ? 1 : 0);
+      return;
+    }
+    this.go(this.index - 1);
   }
 
   reset() {
+    this.mode = "auto";
     this.card = null;
     this.unlocked = false;
     this.missing = [];
     this.go(0);
+  }
+
+  /** Switches to the download-and-copy path, skipping the steps that need direct card access. */
+  startManual() {
+    this.mode = "manual";
+    this.go(1);
+  }
+
+  /** The card can't be read in manual mode, so this only records that the user says they copied the file. */
+  finishManual() {
+    this.unlocked = true;
+    this.go(this.index + 1);
   }
 
   selectCard() {

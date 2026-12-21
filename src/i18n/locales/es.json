@@ -40,6 +40,7 @@
     "prepare": { "label": "Preparar" },
     "connect": { "label": "Conectar" },
     "apply": { "label": "Aplicar" },
+    "manual": { "label": "Descargar" },
     "finish": { "label": "Finalizar" }
   },
   "prepare": {
@@ -53,7 +54,8 @@
     "compatibleHeading": "Hardware compatible",
     "devices": ["Goggles 2", "Goggles Integra", "Goggles 3", "Goggles N3"],
     "unsupportedTitle": "Navegador no compatible",
-    "unsupportedBody": "Esta herramienta necesita la API File System Access para editar archivos en tu tarjeta SD. Abre esta página en Chrome, Edge u Opera en un ordenador de escritorio."
+    "unsupportedBody": "Esta herramienta necesita la API File System Access para editar archivos en tu tarjeta SD. Abre esta página en Chrome, Edge u Opera en un ordenador de escritorio, o continúa y añade el archivo manualmente.",
+    "manualContinue": "Continuar con la descarga manual"
   },
   "connect": {
     "title": "Selecciona tu tarjeta SD",
@@ -62,6 +64,7 @@
     "change": "Elegir otra tarjeta",
     "selected": "Tarjeta seleccionada",
     "unnamed": "Tarjeta sin nombre",
+    "manualLink": "Descarga el archivo y cópialo tú mismo",
     "warningTitle": "Esto no parece una tarjeta formateada por las gafas",
     "warningBody": "Faltan algunos archivos que las gafas suelen crear al formatear. Comprueba que has seleccionado la raíz de la tarjeta y que la has formateado en tus gafas. Aun así, puedes continuar.",
     "missing": {
@@ -69,6 +72,18 @@
       "misc": "Carpeta MISC",
       "database": "MISC/dji_finfo.db"
     }
+  },
+  "manual": {
+    "title": "Añade el archivo marcador manualmente",
+    "description": "Descarga el archivo marcador y cópialo tú mismo en la tarjeta.",
+    "instructions": [
+      "Descarga el archivo marcador.",
+      "Cópialo en la raíz de la tarjeta SD (el nivel superior de la unidad, no dentro de una carpeta)."
+    ],
+    "download": "Descargar archivo marcador",
+    "note": "El archivo está vacío y no tiene extensión. Es lo esperado.",
+    "disableHint": "Para desactivar el modo FCC más adelante, elimina este archivo de la tarjeta y restablece tus gafas a los valores de fábrica.",
+    "done": "Ya lo he copiado"
   },
   "apply": {
     "title": "Aplica el cambio",
@@ -84,6 +99,7 @@
   "finish": {
     "enabledTitle": "Modo FCC activado",
     "disabledTitle": "Modo FCC desactivado",
+    "manualTitle": "Tarjeta lista",
     "description": "Expulsa la tarjeta de forma segura del ordenador y vuelve a insertarla en tus gafas.",
     "disabledDescription": "Expulsa la tarjeta de forma segura del ordenador. El modo FCC seguirá activo en tus gafas hasta que las restablezcas.",
     "resetTitle": "Restablece tus gafas para desactivar el modo FCC",

@@ -40,6 +40,7 @@
     "prepare": { "label": "Prepare" },
     "connect": { "label": "Connect" },
     "apply": { "label": "Apply" },
+    "manual": { "label": "Download" },
     "finish": { "label": "Finish" }
   },
   "prepare": {
@@ -53,7 +54,8 @@
     "compatibleHeading": "Compatible hardware",
     "devices": ["Goggles 2", "Goggles Integra", "Goggles 3", "Goggles N3"],
     "unsupportedTitle": "Browser not supported",
-    "unsupportedBody": "This tool needs the File System Access API to edit files on your SD card. Open this page in Chrome, Edge, or Opera on a desktop computer."
+    "unsupportedBody": "This tool needs the File System Access API to edit files on your SD card. Open this page in Chrome, Edge, or Opera on a desktop computer, or continue and add the file by hand.",
+    "manualContinue": "Continue with manual download"
   },
   "connect": {
     "title": "Select your SD card",
@@ -62,6 +64,7 @@
     "change": "Choose a different card",
     "selected": "Card selected",
     "unnamed": "Unnamed card",
+    "manualLink": "Download the file and copy it yourself instead",
     "warningTitle": "This doesn't look like a goggles-formatted card",
     "warningBody": "Some files the goggles normally create when formatting are missing. Check that you selected the card's root and formatted it in your goggles. You can still continue.",
     "missing": {
@@ -69,6 +72,18 @@
       "misc": "MISC folder",
       "database": "MISC/dji_finfo.db"
     }
+  },
+  "manual": {
+    "title": "Add the marker file by hand",
+    "description": "Download the marker file, then copy it to the card yourself.",
+    "instructions": [
+      "Download the marker file.",
+      "Copy it to the root of the SD card (the top level of the drive, not inside a folder)."
+    ],
+    "download": "Download marker file",
+    "note": "The file is empty and has no extension. That's expected.",
+    "disableHint": "To turn FCC mode off later, delete this file from the card and reset your goggles to factory defaults.",
+    "done": "I've copied it"
   },
   "apply": {
     "title": "Apply the change",
@@ -84,6 +99,7 @@
   "finish": {
     "enabledTitle": "FCC mode enabled",
     "disabledTitle": "FCC mode disabled",
+    "manualTitle": "Card ready",
     "description": "Eject the card safely from your computer, then insert it back into your goggles.",
     "disabledDescription": "Eject the card safely from your computer. FCC mode stays on in your goggles until you reset them.",
     "resetTitle": "Reset your goggles to disable FCC mode",

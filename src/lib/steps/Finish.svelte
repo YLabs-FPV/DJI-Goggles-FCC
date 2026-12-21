@@ -5,7 +5,11 @@
 </script>
 
 <StepShell
-  title={wizard.unlocked ? t("finish.enabledTitle") : t("finish.disabledTitle")}
+  title={wizard.mode === "manual"
+    ? t("finish.manualTitle")
+    : wizard.unlocked
+      ? t("finish.enabledTitle")
+      : t("finish.disabledTitle")}
   description={wizard.unlocked ? t("finish.description") : t("finish.disabledDescription")}
 >
   <div class="grid size-12 place-items-center rounded-full bg-success/10 text-success ring-1 ring-success/30">
