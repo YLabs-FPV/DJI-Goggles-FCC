@@ -1,2 +1,5 @@
+allowBuilds:
+  esbuild: false
+  workerd: false
 minimumReleaseAgeExclude:
   - vite@8.4.5
